@@ -11,10 +11,11 @@ declare(strict_types=1);
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
+  <link rel="stylesheet" href="landing.css">
 </head>
 
 <body>
@@ -33,7 +34,7 @@ declare(strict_types=1);
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-star">✦</span> NORTH POLE TRAINING PROGRAM</p>
-          <h1>Can you<br><em>keep your cool?</em></h1>
+          <h1 class="arcade-title"><img src="assets/images/logo.png" alt="ELF-iciency Test" onerror="this.hidden=true"><span>ELF-iciency<br><em>TEST</em></span></h1>
           <p class="hero-subtitle">Guide the ring. Dodge the wire.<br>Become the fastest elf in the workshop.</p><button
             class="primary-button" id="registerBtn">REGISTER TO PLAY <span>↗</span></button>
           <p class="microcopy"><span>◎</span> 2 attempts per player &nbsp;·&nbsp; 90 second time limit</p>
@@ -249,7 +250,20 @@ declare(strict_types=1);
     </section>
   </main>
   <div class="toast" id="toast" role="status"></div><div class="champion-modal" id="championModal" hidden><div class="champion-card"><div class="champion-confetti">✦ ✧ ✦ ✧ ✦</div><div class="champion-trophy">🏆</div><h2>CONGRATULATIONS!</h2><strong id="championName"></strong><p>THE ELF-ICIENCY GRAND CHAMPION</p><div class="champion-stats"><span>BEST ADJUSTED TIME <b id="championTime"></b></span><span>WIRE CONTACTS <b id="championContacts"></b></span><span>RANK <b>#1</b></span></div><button class="primary-button" id="closeChampionModal">CONTINUE</button></div></div>
+  <script>
+  (()=>{
+    const header=document.querySelector('.topbar'), home=document.getElementById('home');
+    header.innerHTML=`<a class="brand" href="#home">ELF-iciency</a><div class="topbar-actions"><span class="status-pill"><span class="status-dot"></span><span id="boothStatus">BOOTH ONLINE</span></span><button class="icon-button" id="soundToggle" aria-label="Toggle sound"><img class="lp-ico ico-on" src="assets/icons/sound-on.png" alt="" onerror="this.style.visibility='hidden'"><img class="lp-ico ico-off" src="assets/icons/sound-off.png" alt="" onerror="this.style.visibility='hidden'"></button><button class="icon-button" id="facilitatorBtn" aria-label="Open facilitator controls"><img class="lp-ico" src="assets/icons/settings.png" alt="" onerror="this.style.visibility='hidden'"></button></div>`;
+    home.innerHTML=`<div class="lp-sparkles" aria-hidden="true"><i style="--x:5%;--y:24%;--s:12px"></i><i style="--x:12%;--y:11%;--s:8px;--c:#8f8cff"></i><i style="--x:3%;--y:46%;--s:8px;--c:#8f8cff"></i><i style="--x:9%;--y:68%;--s:8px;--c:#8f8cff"></i><i style="--x:80%;--y:9%;--s:12px"></i><i style="--x:91%;--y:26%;--s:8px;--c:#8f8cff"></i><i style="--x:96%;--y:47%;--s:8px;--c:#8f8cff"></i><i style="--x:85%;--y:76%;--s:8px;--c:#8f8cff"></i></div><div class="lp-stage"><img class="lp-lights" src="assets/images/christmas-lights.png" alt=""><div class="lp-hero"><img class="lp-wave lp-wave--l" src="assets/images/waveform.png" alt=""><h1 class="lp-logo"><img src="assets/images/logo.png" alt="ELF-iciency Test"></h1><img class="lp-wave lp-wave--r" src="assets/images/waveform.png" alt=""></div><p class="lp-subtitle">THE DSP WIRE-LOOP CHALLENGE</p><div class="lp-main"><div class="lp-scope" aria-label="Decorative wire loop illustration"><div class="lp-scope__screen"><svg viewBox="0 0 860 290" preserveAspectRatio="xMidYMid meet"><defs><filter id="lpGlow"><feGaussianBlur stdDeviation="5" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><path id="lpWire" d="M100 175 C130 105 165 60 215 60 C290 60 295 230 370 230 C445 230 450 60 525 60 C600 60 605 230 680 230 C710 230 735 205 750 170" fill="none"></path></defs><use href="#lpWire" stroke="#ffd65a" stroke-width="12" opacity=".45" filter="url(#lpGlow)"></use><use href="#lpWire" stroke="#ffd65a" stroke-width="5"></use><rect x="64" y="156" width="40" height="48" fill="#39ef8c"></rect><text x="84" y="236" text-anchor="middle" fill="#39ef8c">START</text><rect x="746" y="148" width="40" height="48" fill="#ff3d57"></rect><text x="766" y="228" text-anchor="middle" fill="#ff3d57">FINISH</text><g><circle r="22" fill="#06151d" stroke="#fff0c2" stroke-width="6"></circle><circle r="8" fill="#0d3440"></circle><animateMotion dur="9s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1;0" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"><mpath href="#lpWire"></mpath></animateMotion></g></svg></div></div><div class="lp-stats"><div class="lp-badge"><img src="assets/images/heart-full.png" alt=""><span><b id="lpAttempts">2</b> ATTEMPTS</span></div><div class="lp-badge"><img src="assets/images/stopwatch.png" alt=""><span><b class="lp-time" id="lpLimit">01:30</b> LIMIT</span></div><div class="lp-badge"><img src="assets/images/gift.png" alt=""><span class="lp-prize">PARTICIPATION<br>PRIZE</span></div></div></div><div class="lp-cta"><span class="lp-chev lp-chev--l"></span><button class="lp-btn lp-btn--primary" id="registerBtn"><span class="lp-dash"></span><img src="assets/images/play.png" alt=""><span>REGISTER TO PLAY</span><span class="lp-dash"></span></button><span class="lp-chev lp-chev--r"></span></div><button class="lp-btn lp-btn--ghost" id="leaderboardBtn"><img src="assets/images/trophy.png" alt=""><span>VIEW LEADERBOARD</span></button></div><img class="lp-village" src="assets/images/christmas-village.png" alt="">`;
+    home.querySelectorAll('img[src^="assets/images/"]').forEach(img=>{const n=img.src.split('/').pop();if(['sound-on.png','sound-off.png','settings.png','heart-full.png','stopwatch.png','gift.png','play.png','trophy.png'].includes(n))img.src=`assets/icons/${n}`});
+    const finish=home.querySelectorAll('svg text')[1]; if(finish)finish.setAttribute('y','254');
+    const l=document.getElementById('lpLimit'); if(l&&typeof LIMIT!=='undefined') l.textContent=formatTime(LIMIT).slice(0,5);
+  })();
+  </script>
   <script src="app.js"></script>
+  <script>
+    document.getElementById('soundToggle').onclick=()=>{state.sound=!state.sound;document.getElementById('soundToggle').classList.toggle('is-off',!state.sound);if(state.sound){resumeAudio();if(state.running)startMusic();sfx('click')}else stopMusic()};
+  </script>
   <script>(()=>{const b=document.getElementById('closeCompetitionBtn'),reopen=document.getElementById('reopenCompetitionBtn'),m=document.getElementById('championModal'),nameEl=document.getElementById('championName'),timeEl=document.getElementById('championTime'),contactsEl=document.getElementById('championContacts'),closeEl=document.getElementById('closeChampionModal'),setOpen=()=>{b.disabled=false;b.hidden=false;b.textContent='CLOSE COMPETITION';reopen.hidden=true},show=w=>{if(!w||w.status!=='CLOSED')return setOpen();nameEl.textContent=w.display_name||'—';timeEl.textContent=formatTime(w.winner_best_ms);contactsEl.textContent=w.winner_contacts??'—';b.disabled=true;b.hidden=true;reopen.hidden=false};b.onclick=async()=>{if(!confirm('Close the competition and finalize the current Top 1 as Grand Champion?'))return;const r=await api('competition/close.php',{method:'POST'});if(!r.ok)return toast(r.error);show(r.data);m.hidden=false};reopen.onclick=async()=>{if(!confirm('Reopen the competition? Existing participant records, attempts, scores, claims, and rankings will remain unchanged.'))return;const r=await api('competition/reopen.php',{method:'POST'});if(!r.ok)return toast(r.error);setOpen();toast('Competition reopened. Existing records were preserved.')};closeEl.onclick=()=>m.hidden=true;api('competition/close.php').then(r=>{if(r.ok)show(r.data)})})();</script>
 </body>
 
