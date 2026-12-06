@@ -289,6 +289,9 @@
     margin-bottom: 20px
 }
 
+.admin-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.admin-actions input, .admin-actions select { background:#fff; border:0; border-radius:4px; padding:10px 12px; color:var(--navy); min-height:38px; }
+
 .admin-heading strong,
 .wide-admin>strong {
     font: 600 23px 'Space Grotesk';
@@ -302,8 +305,8 @@
 
 .admin-row {
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
-    min-width: 640px;
+    grid-template-columns: 120px 160px 130px 180px 110px 130px 160px 90px 170px 170px 130px 130px 110px 150px 180px;
+    min-width: 2200px;
     gap: 12px;
     align-items: center;
     padding: 13px 0;
@@ -311,6 +314,10 @@
     color: #b9c2c9;
     font-size: 12px
 }
+
+.admin-row select, .claim-grand { border:1px solid #526474; border-radius:4px; background:#263c4f; color:#fff; padding:7px; font-size:11px; }
+.claim-grand { cursor:pointer; }
+.empty-state { padding:24px 0; color:#94a4b3; }
 
 .admin-row span:first-child {
     color: #fff;

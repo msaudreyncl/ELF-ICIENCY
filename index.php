@@ -36,7 +36,7 @@ declare(strict_types=1);
           <h1>Can you<br><em>keep your cool?</em></h1>
           <p class="hero-subtitle">Guide the ring. Dodge the wire.<br>Become the fastest elf in the workshop.</p><button
             class="primary-button" id="registerBtn">REGISTER TO PLAY <span>↗</span></button>
-          <p class="microcopy"><span>◎</span> 2 attempts per player &nbsp;·&nbsp; 180 second time limit</p>
+          <p class="microcopy"><span>◎</span> 2 attempts per player &nbsp;·&nbsp; 90 second time limit</p>
         </div>
         <div class="hero-art" aria-label="Decorative wire loop illustration">
           <div class="glow-orb"></div>
@@ -112,18 +112,17 @@ declare(strict_types=1);
         <div class="timer-panel"><span class="panel-label">TIME ELAPSED</span>
           <div class="timer" id="timer">00:00.0</div>
           <div class="time-bar"><span id="timeBarFill"></span></div>
-          <div class="timer-meta"><span>LIMIT <strong>03:00</strong></span><span>MODE <strong>SIMULATION</strong></span>
+          <div class="timer-meta"><span>LIMIT <strong>01:30</strong></span><span>MODE <strong>SIMULATION</strong></span>
           </div>
         </div>
         <div class="stats-grid">
           <div class="stat-card"><span class="panel-label">CONTACTS</span><strong id="contacts">0</strong><small>−5 sec
               each</small></div>
           <div class="stat-card"><span class="panel-label">PENALTY</span><strong
-              id="penalty">+0<span>s</span></strong><small>added to final time</small></div>
+              id="penalty">+00:00.0</strong><small>added to final time</small></div>
           <div class="stat-card"><span class="panel-label">ADJUSTED TIME</span><strong
               id="adjustedTime">00:00.0</strong><small>official score</small></div>
-          <div class="stat-card prize-card"><span class="panel-label">POTENTIAL PRIZE</span><strong
-              id="prizeTier">MAJOR</strong><small id="prizeCaption">you’re on fire</small></div>
+          <div class="stat-card"><span class="panel-label">REMAINING</span><strong id="remainingTime">01:30.0</strong><small>time left</small></div>
         </div>
       </div>
       <div class="course-control">
@@ -153,11 +152,11 @@ declare(strict_types=1);
         </div>
         <div class="result-card">
           <div class="result-time"><span>ADJUSTED TIME</span><strong id="resultTime">00:42.0</strong><b
-              id="resultTier">MAJOR PRIZE QUALIFIED</b></div>
+              id="resultTier">PARTICIPATION PRIZE ELIGIBLE</b></div>
           <div class="result-details">
             <div><span>RAW TIME</span><strong id="resultRaw">00:37.0</strong></div>
             <div><span>CONTACTS</span><strong id="resultContacts">1</strong></div>
-            <div><span>PENALTY</span><strong id="resultPenalty">+5s</strong></div>
+            <div><span>PENALTY</span><strong id="resultPenalty">+00:05.0</strong></div>
           </div>
           <div class="life-callout" id="lifeCallout">♥ 1 LIFE REMAINING</div><button class="primary-button wide"
             id="nextAttemptBtn">PLAY SECOND ATTEMPT <span>↗</span></button><button class="text-button"
@@ -176,8 +175,8 @@ declare(strict_types=1);
         </div>
         <div class="final-card">
           <div class="attempt-summary" id="attemptSummary"></div>
-          <div class="official-best"><span>OFFICIAL BEST TIME</span><strong id="bestTime">00:35.2</strong><b
-              id="bestPrize">MAJOR PRIZE</b></div>
+          <div class="official-best"><span>BEST ADJUSTED TIME</span><strong id="bestTime">—</strong><b
+              id="bestPrize">PARTICIPATION PRIZE ELIGIBLE</b></div>
           <div class="rank-preview">POTENTIAL LEADERBOARD RANK <strong id="resultRank">#2</strong></div><button
             class="primary-button wide" id="saveDetailsBtn">SAVE MY PLAYER DETAILS <span>↗</span></button>
           <p class="form-note">Complete your information to finalize your leaderboard entry and prize eligibility.</p>
@@ -230,12 +229,11 @@ declare(strict_types=1);
       <div class="admin-panel" id="records">
         <div class="admin-card wide-admin">
           <div class="admin-heading">
-            <div><span class="panel-label">PLAYER RECORDS</span><strong>Participant overview</strong></div><button
-              class="ghost-button" id="exportBtn">EXPORT RECORDS</button>
+            <div><span class="panel-label">PLAYER RECORDS</span><strong>Participant overview</strong></div><div class="admin-actions"><input id="recordSearch" placeholder="Search records"><select id="claimFilter"><option value="ALL">All claims</option><option value="UNCLAIMED">Unclaimed</option><option value="CLAIMED">Claimed</option></select><button
+              class="ghost-button" id="exportBtn">EXPORT RECORDS</button></div>
           </div>
           <div class="admin-table" id="adminTable">
-            <div class="admin-row admin-head"><span>PLAYER</span><span>ATTEMPTS</span><span>BEST
-                TIME</span><span>PRIZE</span><span>CLAIMED</span></div>
+            <div class="admin-row admin-head"><span>PLAYER NUMBER</span><span>FULL NAME</span><span>DISPLAY NAME</span><span>PROGRAM</span><span>YEAR / SECTION</span><span>GCASH NUMBER</span><span>GCASH ACCOUNT</span><span>ATTEMPTS USED</span><span>FIRST RESULT</span><span>SECOND RESULT</span><span>BEST ADJUSTED TIME</span><span>PARTICIPATION PRIZE</span><span>PRIZE CLAIMED</span><span>CLAIM DATE / TIME</span><span>ACTIONS</span></div>
           </div>
         </div>
       </div>
@@ -243,10 +241,9 @@ declare(strict_types=1);
         <div class="admin-card wide-admin"><span class="panel-label">GAME CONSTANTS</span><strong>Simulation
             settings</strong>
           <div class="constant"><span>Attempts per player</span><b>2</b></div>
-          <div class="constant"><span>Time limit</span><b>180 seconds</b></div>
+          <div class="constant"><span>Time limit</span><b>90 seconds</b></div>
           <div class="constant"><span>Contact penalty</span><b>5 seconds</b></div>
-          <div class="constant"><span>Major prize threshold</span><b>≤ 60 seconds</b></div>
-          <div class="constant"><span>Minor prize threshold</span><b>≤ 120 seconds</b></div>
+          <div class="constant"><span>Prize qualification</span><b>Participation prize for all</b></div>
         </div>
       </div>
       <div class="admin-panel hidden" id="competition">

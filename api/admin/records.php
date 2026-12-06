@@ -2,5 +2,16 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../../src/Database.php';
 $db=Database::connection();
-$sql='SELECT p.id,p.player_number,p.display_name,COUNT(s.id) attempts,MIN(CASE WHEN s.outcome="COMPLETED" THEN s.adjusted_ms END) best_ms,MIN(CASE WHEN s.outcome="COMPLETED" THEN s.prize_tier END) prize,EXISTS(SELECT 1 FROM prize_claims c WHERE c.player_id=p.id) claimed FROM players p LEFT JOIN game_sessions s ON s.player_id=p.id GROUP BY p.id,p.player_number,p.display_name ORDER BY p.created_at DESC';
+$sql='SELECT p.id,p.player_number,p.full_name,p.display_name,p.program,p.year_section,p.gcash_number,p.gcash_account_name,
+COUNT(s.id) attempts_used,
+MAX(CASE WHEN s.attempt_number=1 THEN CONCAT(s.outcome,"|",s.adjusted_ms,"|",s.contact_count) END) first_result,
+MAX(CASE WHEN s.attempt_number=2 THEN CONCAT(s.outcome,"|",s.adjusted_ms,"|",s.contact_count) END) second_result,
+MIN(CASE WHEN s.outcome="COMPLETED" THEN s.adjusted_ms END) best_ms,
+CASE WHEN SUM(CASE WHEN s.outcome="COMPLETED" THEN 1 ELSE 0 END)>0 THEN "Prize Eligible" ELSE "Participation Prize" END prize_label,
+COALESCE(pc.claimed,0) participation_claimed,pc.claimed_at,
+0 grand_champion_claimed,NULL grand_champion_claimed_at
+FROM players p LEFT JOIN game_sessions s ON s.player_id=p.id
+LEFT JOIN (SELECT player_id,MAX(claimed) claimed,MAX(claimed_at) claimed_at FROM prize_claims GROUP BY player_id) pc ON pc.player_id=p.id
+GROUP BY p.id,p.player_number,p.full_name,p.display_name,p.program,p.year_section,p.gcash_number,p.gcash_account_name,p.created_at,pc.claimed,pc.claimed_at
+ORDER BY p.created_at DESC';
 json_response(true,$db->query($sql)->fetchAll());

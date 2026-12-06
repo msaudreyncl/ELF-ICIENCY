@@ -616,6 +616,9 @@ em {
     padding: 27px
 }
 
+.timer-panel.urgent { animation: timer-pulse 1s ease-in-out infinite alternate; }
+@keyframes timer-pulse { from { box-shadow: 0 0 0 rgba(210,73,67,0); } to { box-shadow: 0 0 28px rgba(210,73,67,.45); } }
+
 .timer {
     font: 600 clamp(60px, 8vw, 105px)/1 'Space Grotesk';
     letter-spacing: -5px;
