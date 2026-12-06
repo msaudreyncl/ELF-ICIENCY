@@ -21,6 +21,7 @@ declare(strict_types=1);
   <link rel="stylesheet" href="play.css">
   <link rel="stylesheet" href="results.css">
   <link rel="stylesheet" href="details.css">
+  <link rel="stylesheet" href="leaderboard.css">
 </head>
 
 <body>
