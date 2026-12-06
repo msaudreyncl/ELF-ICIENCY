@@ -397,6 +397,10 @@
 .champion-stats span { display:grid; gap:5px; }
 .champion-stats b { color:#fff; font-size:18px; }
 .competition-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.game-board.wire-hit { animation: wire-hit-flash .28s ease-out; }
+.penalty-float { position:absolute; right:18px; top:18px; z-index:3; color:#ff817b; font-weight:800; letter-spacing:1px; pointer-events:none; animation: penalty-rise .85s ease-out forwards; }
+@keyframes wire-hit-flash { 0%,100% { filter:none; } 25% { filter:sepia(1) saturate(5) hue-rotate(310deg) brightness(1.25); } }
+@keyframes penalty-rise { from { opacity:1; transform:translateY(0) scale(1); } to { opacity:0; transform:translateY(-34px) scale(1.08); } }
 @keyframes confetti-float { from { transform:translateY(0); } to { transform:translateY(8px); } }
 
 @media(max-width:800px) {
