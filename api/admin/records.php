@@ -8,6 +8,7 @@ MAX(CASE WHEN s.attempt_number=1 THEN CONCAT(s.outcome,"|",s.adjusted_ms,"|",s.c
 MAX(CASE WHEN s.attempt_number=2 THEN CONCAT(s.outcome,"|",s.adjusted_ms,"|",s.contact_count) END) second_result,
 MIN(CASE WHEN s.outcome="COMPLETED" THEN s.adjusted_ms END) best_ms,
 CASE WHEN SUM(CASE WHEN s.outcome="COMPLETED" THEN 1 ELSE 0 END)>0 THEN "Prize Eligible" ELSE "Participation Prize" END prize_label,
+CASE WHEN SUM(CASE WHEN s.outcome="COMPLETED" THEN 1 ELSE 0 END)>0 THEN "PRIZE_ELIGIBLE" ELSE "PARTICIPATION_PRIZE" END claim_type,
 COALESCE(pc.claimed,0) participation_claimed,pc.claimed_at,
 COALESCE(gc.claimed,0) grand_champion_claimed,gc.claimed_at grand_champion_claimed_at
 FROM players p LEFT JOIN game_sessions s ON s.player_id=p.id

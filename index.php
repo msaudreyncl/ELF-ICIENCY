@@ -23,6 +23,7 @@ declare(strict_types=1);
   <link rel="stylesheet" href="details.css">
   <link rel="stylesheet" href="leaderboard.css">
   <link rel="stylesheet" href="popups.css">
+  <link rel="stylesheet" href="facilitator.css">
 </head>
 
 <body>
