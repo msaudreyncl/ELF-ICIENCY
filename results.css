@@ -447,7 +447,7 @@
 }
 
 #attempt-results #skipAttemptBtn::after {
-    content: " Â»";
+    content: " \00BB";
     color: var(--lp-gold)
 }
 

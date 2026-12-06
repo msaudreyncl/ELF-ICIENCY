@@ -31,12 +31,12 @@
     --lp-lcd: VT323, LPLcd, monospace
 }
 
-body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) {
+body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) {
     background: var(--lp-bg);
     overflow: hidden
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) {
     height: 100dvh;
     min-height: 0;
     padding: 0;
@@ -75,7 +75,7 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, .55))
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .topbar {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .topbar {
     all: unset;
     position: fixed;
     inset: 0 0 auto;
@@ -86,7 +86,7 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     pointer-events: none
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .topbar::before {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .topbar::before {
     content: "";
     position: absolute;
     left: 0;
@@ -97,11 +97,11 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     box-shadow: 0 0 8px var(--lp-red)
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .brand {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .brand {
     display: none
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .topbar-actions {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .topbar-actions {
     all: unset;
     display: flex;
     align-items: flex-start;
@@ -110,7 +110,7 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     pointer-events: none
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .status-pill {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .status-pill {
     all: unset;
     position: relative;
     display: inline-flex;
@@ -127,7 +127,7 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     filter: drop-shadow(0 0 6px rgba(255, 61, 87, .6))
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .status-dot {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .status-dot {
     display: block;
     width: .8em;
     height: .8em;
@@ -136,7 +136,7 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     animation: lpBlink 1.6s ease-in-out infinite
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .icon-button {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .icon-button {
     all: unset;
     position: relative;
     display: grid;
@@ -151,12 +151,12 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     filter: drop-shadow(0 0 6px rgba(255, 159, 67, .55))
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .icon-button:hover {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .icon-button:hover {
     transform: translateY(-1px);
     filter: drop-shadow(0 0 10px rgba(255, 214, 90, .9))
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .icon-button:focus-visible {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .icon-button:focus-visible {
     outline: 2px dashed var(--lp-cream);
     outline-offset: 3px
 }
@@ -470,7 +470,7 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     display: none
 }
 
-body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .snow {
+body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .snow {
     display: block;
     position: fixed;
     inset: 0;
@@ -548,11 +548,11 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
 }
 
 @media(max-width:900px), (max-height:600px) {
-    body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) {
+    body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) {
         overflow: auto
     }
 
-    .app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) {
+    .app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) {
         height: auto;
         overflow: visible
     }
@@ -604,13 +604,13 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
 }
 
 /* Keep the top controls in one fixed coordinate system on home and register. */
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .topbar-actions {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .topbar-actions {
     box-sizing: border-box;
     align-items: flex-start;
     min-height: clamp(44px, 6.2vh, 62px)
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .icon-button {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .icon-button {
     flex: 0 0 clamp(44px, 6.2vh, 62px);
     width: clamp(44px, 6.2vh, 62px);
     height: clamp(44px, 6.2vh, 62px);
@@ -620,11 +620,11 @@ body:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-r
     padding: 0;
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .status-pill {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .status-pill {
     min-height: clamp(44px, 6.2vh, 62px);
     box-sizing: border-box;
 }
 
-.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results).active-screen) .topbar-actions .icon-button {
+.app-shell:has(:is(#home,#register,#ready,#countdown,#active,#attempt-results,#final-results,#details).active-screen) .topbar-actions .icon-button {
     margin: 0;
 }
