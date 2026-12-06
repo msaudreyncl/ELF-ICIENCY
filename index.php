@@ -18,6 +18,7 @@ declare(strict_types=1);
   <link rel="stylesheet" href="landing.css">
   <link rel="stylesheet" href="register.css">
   <link rel="stylesheet" href="ready.css">
+  <link rel="stylesheet" href="play.css">
 </head>
 
 <body>
