@@ -22,6 +22,7 @@ declare(strict_types=1);
   <link rel="stylesheet" href="results.css">
   <link rel="stylesheet" href="details.css">
   <link rel="stylesheet" href="leaderboard.css">
+  <link rel="stylesheet" href="popups.css">
 </head>
 
 <body>
@@ -266,11 +267,44 @@ declare(strict_types=1);
     const l=document.getElementById('lpLimit'); if(l&&typeof LIMIT!=='undefined') l.textContent=formatTime(LIMIT).slice(0,5);
   })();
   </script>
+  <script src="dialog.js"></script>
   <script src="app.js"></script>
   <script>
     document.getElementById('soundToggle').onclick=()=>{state.sound=!state.sound;document.getElementById('soundToggle').classList.toggle('is-off',!state.sound);if(state.sound){resumeAudio();if(state.running)startMusic();sfx('click')}else stopMusic()};
   </script>
   <script>(()=>{const b=document.getElementById('closeCompetitionBtn'),reopen=document.getElementById('reopenCompetitionBtn'),m=document.getElementById('championModal'),nameEl=document.getElementById('championName'),timeEl=document.getElementById('championTime'),contactsEl=document.getElementById('championContacts'),closeEl=document.getElementById('closeChampionModal'),setOpen=()=>{b.disabled=false;b.hidden=false;b.textContent='CLOSE COMPETITION';reopen.hidden=true},show=w=>{if(!w||w.status!=='CLOSED')return setOpen();nameEl.textContent=w.display_name||'—';timeEl.textContent=formatTime(w.winner_best_ms);contactsEl.textContent=w.winner_contacts??'—';b.disabled=true;b.hidden=true;reopen.hidden=false};b.onclick=async()=>{if(!confirm('Close the competition and finalize the current Top 1 as Grand Champion?'))return;const r=await api('competition/close.php',{method:'POST'});if(!r.ok)return toast(r.error);show(r.data);m.hidden=false};reopen.onclick=async()=>{if(!confirm('Reopen the competition? Existing participant records, attempts, scores, claims, and rankings will remain unchanged.'))return;const r=await api('competition/reopen.php',{method:'POST'});if(!r.ok)return toast(r.error);setOpen();toast('Competition reopened. Existing records were preserved.')};closeEl.onclick=()=>m.hidden=true;api('competition/close.php').then(r=>{if(r.ok)show(r.data)})})();</script>
+  <script>
+    (() => {
+      const closeButton = document.getElementById('closeCompetitionBtn');
+      const reopenButton = document.getElementById('reopenCompetitionBtn');
+      const championModal = document.getElementById('championModal');
+      const championName = document.getElementById('championName');
+      const championTime = document.getElementById('championTime');
+      const championContacts = document.getElementById('championContacts');
+      if (closeButton) closeButton.onclick = async () => {
+        if (!await arcadeConfirm({title:'CLOSE COMPETITION?',message:'Finalize the current Top 1 as the Grand Champion.',okLabel:'CLOSE IT',tone:'danger'})) return;
+        const r = await api('competition/close.php',{method:'POST'});
+        if (!r.ok) return toast(r.error);
+        const winner = r.data;
+        championName.textContent = winner.display_name || '—';
+        championTime.textContent = formatTime(winner.winner_best_ms);
+        championContacts.textContent = winner.winner_contacts ?? '—';
+        closeButton.disabled = true;
+        closeButton.hidden = true;
+        reopenButton.hidden = false;
+        championModal.hidden = false;
+      };
+      if (reopenButton) reopenButton.onclick = async () => {
+        if (!await arcadeConfirm({title:'REOPEN COMPETITION?',message:'Existing records, attempts, scores, claims and rankings will stay unchanged.',okLabel:'REOPEN',tone:'info'})) return;
+        const r = await api('competition/reopen.php',{method:'POST'});
+        if (!r.ok) return toast(r.error);
+        closeButton.disabled = false;
+        closeButton.hidden = false;
+        reopenButton.hidden = true;
+        toast('Competition reopened. Existing records were preserved.');
+      };
+    })();
+  </script>
 </body>
 
 </html>
