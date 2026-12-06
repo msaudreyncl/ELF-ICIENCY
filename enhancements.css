@@ -303,11 +303,9 @@ body {
 .icon-button img { width: 56%; height: 56%; object-fit: contain; image-rendering: pixelated; }
 .icon-button img[src] { display: none; }
 #home .topbar-actions .asset-placeholder { display: block; color: #fff0c2; font: 9px 'VT323', monospace; }
-#home .topbar-actions .icon-button { width: 72px; height: 56px; border: 3px solid #ffd65a; border-radius: 12px; }
 .app-shell:has(#home.active-screen) .brand { display: none; }
 .app-shell:has(#home.active-screen) .topbar-actions { width: 100%; margin-left: 0; }
 .app-shell:has(#home.active-screen) .status-pill { margin-right: auto; padding: 15px 22px; font-size: 14px; }
-.app-shell:has(#home.active-screen) .topbar-actions .icon-button { margin-left: 10px; }
 
 @media (max-width: 900px) {
   #home .hero-art { width: 90vw; margin: 18px auto 0; }

@@ -16,6 +16,7 @@ declare(strict_types=1);
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
   <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="register.css">
 </head>
 
 <body>
