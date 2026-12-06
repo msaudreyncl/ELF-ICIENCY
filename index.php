@@ -152,7 +152,7 @@ declare(strict_types=1);
         </div>
         <div class="result-card">
           <div class="result-time"><span>ADJUSTED TIME</span><strong id="resultTime">00:42.0</strong><b
-              id="resultTier">PARTICIPATION PRIZE ELIGIBLE</b></div>
+              id="resultTier">PRIZE ELIGIBLE</b></div>
           <div class="result-details">
             <div><span>RAW TIME</span><strong id="resultRaw">00:37.0</strong></div>
             <div><span>CONTACTS</span><strong id="resultContacts">1</strong></div>
@@ -176,7 +176,7 @@ declare(strict_types=1);
         <div class="final-card">
           <div class="attempt-summary" id="attemptSummary"></div>
           <div class="official-best"><span>BEST ADJUSTED TIME</span><strong id="bestTime">—</strong><b
-              id="bestPrize">PARTICIPATION PRIZE ELIGIBLE</b></div>
+              id="bestPrize">PRIZE ELIGIBLE</b></div>
           <div class="rank-preview">POTENTIAL LEADERBOARD RANK <strong id="resultRank">#2</strong></div><button
             class="primary-button wide" id="saveDetailsBtn">SAVE MY PLAYER DETAILS <span>↗</span></button>
           <p class="form-note">Complete your information to finalize your leaderboard entry and prize eligibility.</p>
@@ -233,7 +233,7 @@ declare(strict_types=1);
               class="ghost-button" id="exportBtn">EXPORT RECORDS</button></div>
           </div>
           <div class="admin-table" id="adminTable">
-            <div class="admin-row admin-head"><span>PLAYER NUMBER</span><span>FULL NAME</span><span>DISPLAY NAME</span><span>PROGRAM</span><span>YEAR / SECTION</span><span>GCASH NUMBER</span><span>GCASH ACCOUNT</span><span>ATTEMPTS USED</span><span>FIRST RESULT</span><span>SECOND RESULT</span><span>BEST ADJUSTED TIME</span><span>PARTICIPATION PRIZE</span><span>PRIZE CLAIMED</span><span>CLAIM DATE / TIME</span><span>ACTIONS</span></div>
+            <div class="admin-row admin-head"><span>PLAYER NUMBER</span><span>FULL NAME</span><span>DISPLAY NAME</span><span>PROGRAM</span><span>YEAR / SECTION</span><span>GCASH NUMBER</span><span>GCASH ACCOUNT</span><span>ATTEMPTS USED</span><span>FIRST RESULT</span><span>SECOND RESULT</span><span>BEST ADJUSTED TIME</span><span>PRIZE LABEL</span><span>PRIZE CLAIMED</span><span>CLAIM DATE / TIME</span><span>ACTIONS</span></div>
           </div>
         </div>
       </div>
@@ -250,7 +250,7 @@ declare(strict_types=1);
         <div class="admin-card wide-admin"><span class="panel-label">COMPETITION CONTROL</span><strong>Competition is
             open</strong>
           <p>Finalize the grand champion after the fair closes. Rank 1 receives the separate grand prize.</p><button
-            class="primary-button" id="closeCompetitionBtn">CLOSE COMPETITION</button>
+            class="primary-button" id="closeCompetitionBtn">CLOSE COMPETITION</button><div class="grand-claim-control"><select id="grandChampionPlayer"><option value="">SELECT TOP 1 PLAYER</option></select><button class="ghost-button" id="claimGrandBtn">MARK GRAND CHAMPION CLAIMED</button></div>
         </div>
       </div>
     </section>
