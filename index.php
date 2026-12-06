@@ -80,7 +80,7 @@ declare(strict_types=1);
 
     <section id="ready" class="screen">
       <div class="center-card ready-card"><span class="section-kicker">PLAYER READY</span>
-        <div class="player-badge">P-<span id="playerNumber">001</span></div>
+        <div class="player-badge"><span id="playerNumber">DSP-10000</span></div>
         <h2>Welcome, <span id="playerGreeting">elf</span>.</h2>
         <p class="muted">Your mission: guide the ring from start to finish without touching the wire.</p>
         <div class="attempt-label">ATTEMPT <strong id="attemptNumber">1</strong> OF 2 <span class="attempt-dot"></span>
@@ -189,7 +189,7 @@ declare(strict_types=1);
         <h2>Make it<br><em>official.</em></h2>
         <p class="muted">Save your details to secure your place on the leaderboard and allow us to contact you if you
           win.</p>
-        <div class="identity-strip"><span>PLAYER NUMBER <strong id="detailsNumber">P-001</strong></span><span>DISPLAY
+        <div class="identity-strip"><span>PLAYER NUMBER <strong id="detailsNumber">DSP-10000</strong></span><span>DISPLAY
             NAME <strong id="detailsDisplayName">PLAYER</strong></span></div>
         <div class="details-form"><label>FULL NAME<input id="fullName"
               placeholder="Your full name"></label><label>PROGRAM<input id="program"
