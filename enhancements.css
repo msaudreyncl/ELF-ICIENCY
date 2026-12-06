@@ -315,6 +315,7 @@
     font-size: 12px
 }
 
+
 .admin-row select, .claim-grand { border:1px solid #526474; border-radius:4px; background:#263c4f; color:#fff; padding:7px; font-size:11px; }
 .claim-grand { cursor:pointer; }
 .empty-state { padding:24px 0; color:#94a4b3; }
@@ -383,6 +384,20 @@
 .booth-offline {
     --green: var(--red)
 }
+
+.champion-modal { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:24px; background:rgba(10,24,38,.82); }
+.champion-modal[hidden] { display:none; }
+.champion-card { position:relative; width:min(560px,100%); padding:42px 28px; text-align:center; color:#fff; background:var(--navy); border:2px solid var(--gold); border-radius:12px; box-shadow:0 0 60px rgba(232,185,73,.35); overflow:hidden; }
+.champion-card h2 { margin:12px 0 8px; color:var(--gold); font:700 30px 'Space Grotesk'; }
+.champion-card > strong { display:block; font:700 34px 'Space Grotesk'; }
+.champion-card > p { color:var(--cream); letter-spacing:2px; font-weight:700; }
+.champion-trophy { font-size:64px; }
+.champion-confetti { position:absolute; inset:14px 0 auto; color:var(--gold); letter-spacing:18px; animation:confetti-float 1.2s ease-in-out infinite alternate; }
+.champion-stats { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin:24px 0; color:#aebdca; font-size:11px; }
+.champion-stats span { display:grid; gap:5px; }
+.champion-stats b { color:#fff; font-size:18px; }
+.competition-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+@keyframes confetti-float { from { transform:translateY(0); } to { transform:translateY(8px); } }
 
 @media(max-width:800px) {
     .final-layout {

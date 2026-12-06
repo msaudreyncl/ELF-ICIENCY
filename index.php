@@ -213,19 +213,18 @@ declare(strict_types=1);
       <div class="podium" id="podium"></div>
       <div class="leaderboard-table" id="leaderboardTable"></div>
       <p class="board-note"><span>◎</span> Best adjusted time wins. Contacts add 5 seconds. Personal information is
-        private.</p>
+        private.</p><div class="competition-controls"><button class="primary-button" id="closeCompetitionBtn">CLOSE COMPETITION</button><button class="ghost-button" id="reopenCompetitionBtn" hidden>REOPEN COMPETITION</button></div>
     </section>
 
     <section id="facilitator" class="screen">
       <div class="board-header">
         <div><span class="section-kicker">BOOTH CONTROL / DEV TOOLS</span>
           <h2>Facilitator panel</h2>
-          <p class="muted">Manage player records, attempts, prizes, and competition settings.</p>
+          <p class="muted">Manage player records and prize claims.</p>
         </div><button class="ghost-button back-home">CLOSE</button>
       </div>
       <div class="facilitator-tabs"><button class="admin-tab active" data-panel="records">PLAYER RECORDS</button><button
-          class="admin-tab" data-panel="settings">GAME SETTINGS</button><button class="admin-tab"
-          data-panel="competition">COMPETITION CONTROL</button></div>
+          class="admin-tab" data-panel="settings">GAME SETTINGS</button></div>
       <div class="admin-panel" id="records">
         <div class="admin-card wide-admin">
           <div class="admin-heading">
@@ -233,7 +232,7 @@ declare(strict_types=1);
               class="ghost-button" id="exportBtn">EXPORT RECORDS</button></div>
           </div>
           <div class="admin-table" id="adminTable">
-            <div class="admin-row admin-head"><span>PLAYER NUMBER</span><span>FULL NAME</span><span>DISPLAY NAME</span><span>PROGRAM</span><span>YEAR / SECTION</span><span>GCASH NUMBER</span><span>GCASH ACCOUNT</span><span>ATTEMPTS USED</span><span>FIRST RESULT</span><span>SECOND RESULT</span><span>BEST ADJUSTED TIME</span><span>PRIZE LABEL</span><span>PRIZE CLAIMED</span><span>CLAIM DATE / TIME</span><span>ACTIONS</span></div>
+            <div class="admin-row admin-head"><span>PLAYER NUMBER</span><span>FULL NAME</span><span>DISPLAY NAME</span><span>PROGRAM</span><span>YEAR / SECTION</span><span>GCASH NUMBER</span><span>GCASH ACCOUNT</span><span>ATTEMPTS USED</span><span>FIRST RESULT</span><span>SECOND RESULT</span><span>BEST ADJUSTED TIME</span><span>PRIZE LABEL</span><span>PRIZE CLAIMED</span><span>CLAIM DATE / TIME</span></div>
           </div>
         </div>
       </div>
@@ -243,20 +242,15 @@ declare(strict_types=1);
           <div class="constant"><span>Attempts per player</span><b>2</b></div>
           <div class="constant"><span>Time limit</span><b>90 seconds</b></div>
           <div class="constant"><span>Contact penalty</span><b>5 seconds</b></div>
-          <div class="constant"><span>Prize qualification</span><b>Participation prize for all</b></div>
+          <div class="constant"><span>Prize qualification</span><b>Completed: Prize Eligible · Timed out: Participation Prize</b></div>
         </div>
       </div>
-      <div class="admin-panel hidden" id="competition">
-        <div class="admin-card wide-admin"><span class="panel-label">COMPETITION CONTROL</span><strong>Competition is
-            open</strong>
-          <p>Finalize the grand champion after the fair closes. Rank 1 receives the separate grand prize.</p><button
-            class="primary-button" id="closeCompetitionBtn">CLOSE COMPETITION</button><div class="grand-claim-control"><select id="grandChampionPlayer"><option value="">SELECT TOP 1 PLAYER</option></select><button class="ghost-button" id="claimGrandBtn">MARK GRAND CHAMPION CLAIMED</button></div>
-        </div>
-      </div>
+
     </section>
   </main>
-  <div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status"></div><div class="champion-modal" id="championModal" hidden><div class="champion-card"><div class="champion-confetti">✦ ✧ ✦ ✧ ✦</div><div class="champion-trophy">🏆</div><h2>CONGRATULATIONS!</h2><strong id="championName"></strong><p>THE ELF-ICIENCY GRAND CHAMPION</p><div class="champion-stats"><span>BEST ADJUSTED TIME <b id="championTime"></b></span><span>WIRE CONTACTS <b id="championContacts"></b></span><span>RANK <b>#1</b></span></div><button class="primary-button" id="closeChampionModal">CONTINUE</button></div></div>
   <script src="app.js"></script>
+  <script>(()=>{const b=document.getElementById('closeCompetitionBtn'),reopen=document.getElementById('reopenCompetitionBtn'),m=document.getElementById('championModal'),nameEl=document.getElementById('championName'),timeEl=document.getElementById('championTime'),contactsEl=document.getElementById('championContacts'),closeEl=document.getElementById('closeChampionModal'),setOpen=()=>{b.disabled=false;b.hidden=false;b.textContent='CLOSE COMPETITION';reopen.hidden=true},show=w=>{if(!w||w.status!=='CLOSED')return setOpen();nameEl.textContent=w.display_name||'—';timeEl.textContent=formatTime(w.winner_best_ms);contactsEl.textContent=w.winner_contacts??'—';b.disabled=true;b.hidden=true;reopen.hidden=false};b.onclick=async()=>{if(!confirm('Close the competition and finalize the current Top 1 as Grand Champion?'))return;const r=await api('competition/close.php',{method:'POST'});if(!r.ok)return toast(r.error);show(r.data);m.hidden=false};reopen.onclick=async()=>{if(!confirm('Reopen the competition? Existing participant records, attempts, scores, claims, and rankings will remain unchanged.'))return;const r=await api('competition/reopen.php',{method:'POST'});if(!r.ok)return toast(r.error);setOpen();toast('Competition reopened. Existing records were preserved.')};closeEl.onclick=()=>m.hidden=true;api('competition/close.php').then(r=>{if(r.ok)show(r.data)})})();</script>
 </body>
 
 </html>

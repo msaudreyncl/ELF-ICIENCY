@@ -79,8 +79,25 @@ CREATE TABLE competition_records (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   competition_name VARCHAR(150) NOT NULL DEFAULT 'DSP Fair',
   status ENUM('OPEN','CLOSED') NOT NULL DEFAULT 'OPEN',
+  winner_player_id INT UNSIGNED NULL,
+  winner_best_ms INT UNSIGNED NULL,
+  winner_contacts INT UNSIGNED NULL,
   opened_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  closed_at DATETIME NULL
+  closed_at DATETIME NULL,
+  CONSTRAINT fk_competition_winner FOREIGN KEY (winner_player_id) REFERENCES players(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE competition_rankings (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  competition_id INT UNSIGNED NOT NULL,
+  rank_position INT UNSIGNED NOT NULL,
+  player_id INT UNSIGNED NOT NULL,
+  best_ms INT UNSIGNED NOT NULL,
+  contact_count INT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY one_competition_rank (competition_id,rank_position),
+  UNIQUE KEY one_competition_player (competition_id,player_id),
+  CONSTRAINT fk_ranking_competition FOREIGN KEY (competition_id) REFERENCES competition_records(id) ON DELETE CASCADE,
+  CONSTRAINT fk_ranking_player FOREIGN KEY (player_id) REFERENCES players(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE game_settings (
